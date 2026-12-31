@@ -13,6 +13,17 @@ CDworks publishes the SolidAgent Windows x64 installer and its signed update man
 
 Setup requires a licensed local SOLIDWORKS installation, .NET Framework 4.8, internet access and at least 2.5 GB of free space. The Windows installer is not Authenticode-signed. The updater verifies a separate signed release manifest. Chat requires an account with Codex access. Chat requests and tool output may contain CAD data. Use only data you are authorized to share.
 
+## Drawing workflows in 0.27.0
+
+Open **Workflows** (**Flows** in a narrow pane) in SolidAgent Chat or the companion. Direct workflows run locally without an AI request. Choose **Preview**, check the source and configuration, the options and the actual views in **Review**, then choose **Run once** or **Deny**. Each approval expires after two minutes. The workflow leaves the drawing open and unsaved.
+
+- **Start with a part.** Save and rebuild the part, clear selections and set a default drawing template. **Quick drawing** requests overall and pattern dimensions with automatic paper and front orientation. It skips the hole table and extra sheets by default. **Standard drawing** and **Hole layout** provide other starting points. Adjust dimensions, section, detail, ordinate, callout and auxiliary options before previewing.
+- **Start with a drawing.** Choose **Marked model dimensions** to import Model Items. Use the broader import only after reviewing whether unmarked dimensions belong. Baseline, ordinate and chain use SOLIDWORKS automatic dimensioning. Choose all eligible views or specific directions. Only empty, visible, unrotated principal views on the active sheet are eligible. Use resolved views of a single part and configuration. Use individual tools for other views.
+- **Record and reuse.** Successful supported chat operations and preset runs can populate **Recorded** in the current session. Select the strategy, review its scope, enter a name and choose **Save as**. A single-view chat import captures its method. Choose the directions to which it should apply before reuse. The next model receives a new plan. Names, options and aggregate statistics stay in the protected Windows profile. Old selections, model paths, dimension values, tolerances, macros and approvals are excluded from the recorded options.
+- **Learn from results.** With history enabled, running a saved workflow updates its completion and failure counts. **Helpful** and **Improve** influence the order of matching saved workflows. Faster tool time breaks ties. **Timing** separates approval waits from tool execution. Choose **Forget** to remove the saved strategy and its statistics.
+
+The pane uses inspection, planning and execution with a built-in audit. Review omissions, dimension placement, duplicates and manufacturing requirements independently. If a workflow stops after a partial change, inspect the drawing before deciding how to proceed. It never retries an uncertain edit or publishes files.
+
 ## Memory, feedback and timing in 0.26.0
 
 - **Memory** lets you add, edit, disable or forget preferences. Choose All or match the document type active when you send a message. Type `/remember Prefer ordinate dimensions for hole grids` in the pane to open a local review. Choose **Save preference** to confirm.
